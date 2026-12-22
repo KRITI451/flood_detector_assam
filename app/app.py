@@ -78,8 +78,11 @@ header[data-testid="stHeader"], #MainMenu, footer {{ display: none; }}
 .st-key-next      button {{ background: {YELLOW}; border-color: {YELLOW_EDGE}; color: {SLATE}; font-size: 16px; }}
 .st-key-go_status button:hover, .st-key-go_rain button:hover,
 .st-key-go_water button:hover, .st-key-next button:hover {{ filter: brightness(0.95); }}
-.st-key-go_rain button:hover, .st-key-go_rain button:hover p,
-.st-key-go_water button:hover, .st-key-go_water button:hover p {{ color: black !important; }}
+
+/* black text on hover / tap / focus so it stays visible (back arrow keeps its yellow) */
+.stButton button:hover, .stButton button:focus, .stButton button:active {{ color: black !important; }}
+.stButton button:hover p, .stButton button:focus p, .stButton button:active p {{ color: black !important; }}
+.st-key-back button:hover p, .st-key-back button:focus p, .st-key-back button:active p {{ color: {YELLOW} !important; }}
 
 /* labels, value boxes, bars */
 .label {{ color: {SLATE}; font-weight: 800; font-size: 15px; margin: 14px 0 6px 0; }}
@@ -101,6 +104,26 @@ header[data-testid="stHeader"], #MainMenu, footer {{ display: none; }}
 .src-ok {{ color: {TEAL_DARK}; font-weight: 800; }}
 .src-old {{ color: {YELLOW_EDGE}; font-weight: 800; }}
 .src-bad {{ color: #B23A2E; font-weight: 800; }}
+/* phone layout (Streamlit stacks columns below 640px) */
+@media (max-width: 640px) {{
+  .block-container {{ padding-left: 0.8rem; padding-right: 0.8rem; }}
+  .st-key-panel, .st-key-panel2, .st-key-panel3 {{ padding: 16px 14px; }}
+
+  /* top bar: keep back arrow and title on one line */
+  .st-key-topbar {{ padding: 10px 14px; }}
+  .st-key-topbar [data-testid="stHorizontalBlock"] {{ flex-wrap: nowrap; gap: 0.6rem; }}
+  .st-key-topbar [data-testid="stColumn"] {{ min-width: 0 !important; width: auto !important; flex: 0 0 auto !important; }}
+  .st-key-topbar [data-testid="stColumn"]:nth-child(2) {{ flex: 1 1 0 !important; }}
+  .topbar-title {{ font-size: 19px; }}
+
+  /* station list: name and status on one line, bar underneath */
+  .st-key-panel2 [data-testid="stHorizontalBlock"] {{ flex-wrap: wrap; row-gap: 0; column-gap: 0.5rem; }}
+  .st-key-panel2 [data-testid="stColumn"] {{ min-width: 0 !important; width: auto !important; flex: 1 1 0 !important; }}
+  .st-key-panel2 [data-testid="stColumn"]:nth-child(2) {{ order: 3; flex: 0 0 100% !important; }}
+  .st-key-panel2 [data-testid="stColumn"]:nth-child(3) {{ flex: 0 0 auto !important; }}
+
+  .when {{ display: block; margin: 8px 0 0 0; white-space: normal; }}
+}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -204,7 +227,7 @@ def top_bar(title):
 
 
 # ---------------------------------------------------------------------
-#  CONTROLS (station + refresh) - shown on every page
+#  CONTROLS (station + date + hour) - shown on every page
 # ---------------------------------------------------------------------
 def controls():
     c1, c2, c3 = st.columns([1.6, 3, 1], vertical_alignment="bottom")
